@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IVANKOT HOUSE - Giày Thời Trang</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --ink: #111111;
+    --accent: #C8A96E;
+    --accent-dark: #9A7A44;
+    --muted: #7A7A7A;
+    --surface: #FAFAF7;
+    --border: #E0DACE;
+    --danger: #C0392B;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--surface);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    font-size: 0.92rem;
+  }
+
+  /* ── BANNER ── */
+  .site-banner {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+  }
+  .site-banner img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.55);
+  }
+  .site-banner .banner-overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 6px;
+  }
+  .site-banner .brand-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    letter-spacing: 0.18em;
+    color: var(--cream);
+    line-height: 1;
+  }
+  .site-banner .brand-sub {
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 300;
+  }
+
+  /* ── NAVBAR ── */
+  .site-nav {
+    background: var(--ink);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(200,169,110,0.25);
+  }
+  .site-nav .container-fluid { padding: 0 40px; }
+  .nav-inner {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    height: 58px;
+  }
+  .nav-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.15em;
+    color: var(--accent) !important;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-brand img { height: 32px; }
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links .nav-link {
+    color: #ccc !important;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 2px;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-links .nav-link:hover { color: var(--accent) !important; background: rgba(200,169,110,0.08); }
+  .nav-links .nav-link.active { color: var(--accent) !important; }
+
+  /* admin links */
+  .nav-links .admin-sep { border-left: 1px solid rgba(255,255,255,0.12); margin: 0 8px; height: 22px; }
+  .nav-links .nav-link.admin-link { color: #7DC6E8 !important; }
+  .nav-links .nav-link.admin-link:hover { color: #a8daef !important; }
+
+  /* right side */
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  .cart-btn {
+    position: relative;
+    color: #ccc;
+    font-size: 1.25rem;
+    text-decoration: none;
+    padding: 4px 8px;
+    transition: color 0.2s;
+  }
+  .cart-btn:hover { color: var(--accent); }
+  .cart-badge {
+    position: absolute; top: -2px; right: -4px;
+    background: var(--danger);
+    color: #fff;
+    font-size: 0.6rem;
+    min-width: 16px; height: 16px;
+    border-radius: 99px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; padding: 0 3px;
+  }
+  .btn-auth {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 6px 18px;
+    border-radius: 2px;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .btn-auth-outline {
+    border: 1px solid rgba(200,169,110,0.5);
+    color: var(--accent);
+    background: transparent;
+  }
+  .btn-auth-outline:hover { background: var(--accent); color: var(--ink); border-color: var(--accent); }
+  .btn-auth-fill { background: var(--accent); color: var(--ink); border: 1px solid var(--accent); }
+  .btn-auth-fill:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+
+  /* user dropdown */
+  .user-dropdown .dropdown-toggle {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(200,169,110,0.4);
+    border-radius: 2px;
+    padding: 5px 14px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .user-dropdown .dropdown-menu {
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    padding: 6px 0;
+    min-width: 200px;
+  }
+  .user-dropdown .dropdown-item { font-size: 0.82rem; padding: 8px 18px; color: var(--ink); }
+  .user-dropdown .dropdown-item:hover { background: var(--cream); color: var(--accent-dark); }
+  .user-dropdown .dropdown-item.text-danger:hover { background: #fdf0ee; }
+
+  /* mobile toggler */
+  .navbar-toggler { border: 1px solid rgba(200,169,110,0.4); color: var(--accent); }
+  .navbar-toggler-icon { filter: invert(75%) sepia(30%) saturate(400%) hue-rotate(5deg); }
+
+  /* ── LAYOUT ── */
+  .page-body { padding: 32px 40px; min-height: 600px; }
+  .sidebar-col { position: sticky; top: 78px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: var(--muted);
+    text-align: center;
+    padding: 28px 20px;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    border-top: 1px solid rgba(200,169,110,0.2);
+  }
+  footer span { color: var(--accent); font-weight: 600; }
+
+  @media (max-width: 768px) {
+    .page-body { padding: 20px 16px; }
+    .site-nav .container-fluid { padding: 0 16px; }
+    .site-banner { height: 160px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- BANNER -->
+  <div class="site-banner">
+    <img th:src="@{/images/banner.jpg}" alt="Banner">
+    <div class="banner-overlay">
+      <div class="brand-headline">IVANKOT</div>
+      <div class="brand-sub">House of Footwear &mdash; Local Brand Vietnam</div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="site-nav navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <div class="nav-inner w-100">
+        <!-- Brand -->
+        <a class="nav-brand" th:href="@{/home/index}">
+          <img th:src="@{/images/logo.png}" alt="Logo">
+          IVANKOT
+        </a>
+
+        <!-- Toggler for mobile -->
+        <button class="navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Nav links (desktop) -->
+        <div class="collapse navbar-collapse" id="mainNav">
+          <div class="nav-links d-flex flex-wrap align-items-center">
+            <a class="nav-link active" th:href="@{/home/index}">Trang chủ</a>
+
+            <th:block th:if="${session.user != null and session.user.admin}">
+              <div class="admin-sep d-none d-lg-block"></div>
+
+              <div class="nav-item dropdown">
+                <a class="nav-link admin-link dropdown-toggle" href="#" id="productDrop"
+                   role="button" data-bs-toggle="dropdown">
+                  <i class="bi bi-box-seam me-1"></i>Sản phẩm
+                </a>
+                <ul class="dropdown-menu shadow-sm" style="border-radius:2px; border:1px solid var(--border);">
+                  <li><a class="dropdown-item" style="font-size:0.82rem;" th:href="@{/admin/product/index}">
+                    <i class="bi bi-pencil-square me-2 text-primary"></i>Cập nhật sản phẩm</a></li>
+                  <li><a class="dropdown-item" style="font-size:0.82rem;" th:href="@{/admin/category/index}">
+                    <i class="bi bi-tags me-2 text-success"></i>Danh mục sản phẩm</a></li>
+                </ul>
+              </div>
+
+              <a class="nav-link admin-link" th:href="@{/admin/order/index}">
+                <i class="bi bi-cart-check me-1"></i>Đơn hàng</a>
+              <a class="nav-link admin-link" th:href="@{/admin/account/index}">
+                <i class="bi bi-people me-1"></i>Tài khoản</a>
+              <a class="nav-link admin-link" th:href="@{/admin/report/revenue}">
+                <i class="bi bi-graph-up-arrow me-1"></i>Doanh thu</a>
+              <a class="nav-link admin-link" th:href="@{/admin/report/vip}">
+                <i class="bi bi-trophy me-1"></i>Khách VIP</a>
+            </th:block>
+          </div>
+
+          <!-- Right side -->
+          <div class="nav-right ms-auto">
+            <a class="cart-btn" th:href="@{/cart/view}">
+              <i class="bi bi-bag"></i>
+              <span id="cart-badge" class="cart-badge"
+                    th:text="${session.cart != null ? session.cart.count : 0}">0</span>
+            </a>
+
+            <th:block th:if="${session.user == null}">
+              <a class="btn-auth btn-auth-outline" th:href="@{/account/sign-up}">Đăng ký</a>
+              <a class="btn-auth btn-auth-fill" th:href="@{/auth/login}">Đăng nhập</a>
+            </th:block>
+
+            <th:block th:if="${session.user != null}">
+              <div class="nav-item dropdown user-dropdown">
+                <a class="dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                  <i class="bi bi-person me-1"></i>[[${session.user.fullname}]]
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                  <li><a class="dropdown-item" th:href="@{/account/edit-profile}">Cập nhật tài khoản</a></li>
+                  <li><a class="dropdown-item" th:href="@{/account/change-password}">Đổi mật khẩu</a></li>
+                  <li><a class="dropdown-item" th:href="@{/order/list}">Lịch sử đơn hàng</a></li>
+                  <li><hr class="dropdown-divider"></li>
+                  <li><a class="dropdown-item text-danger" th:href="@{/auth/logoff}">Đăng xuất</a></li>
+                </ul>
+              </div>
+            </th:block>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BODY -->
+  <div class="page-body">
+    <div class="row g-4">
+      <div class="col-lg-2 col-md-3 d-none d-md-block">
+        <div class="sidebar-col">
+          <div th:replace="~{layout/menu :: menu}"></div>
+        </div>
+      </div>
+      <div class="col-lg-10 col-md-9 col-12">
+        <div th:replace="~{${view}}"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div th:replace="~{layout/footer :: footer}"></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function addToCart(productId) {
+      fetch('/api/cart/add/' + productId)
+        .then(res => res.text())
+        .then(count => {
+          const badge = document.getElementById("cart-badge");
+          if (badge) badge.innerText = count;
+        })
+        .catch(err => console.error('Lỗi:', err));
+    }
+  </script>
+</body>
+</html>

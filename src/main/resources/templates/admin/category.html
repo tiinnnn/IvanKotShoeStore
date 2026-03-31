@@ -1,0 +1,184 @@
+<style>
+
+  .admin-panel { font-family: 'DM Sans', sans-serif; }
+  .admin-panel-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 14px; border-bottom: 1px solid #E0DACE; margin-bottom: 24px;
+  }
+  .panel-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem; letter-spacing: 0.12em; color: #111;
+  }
+  .panel-badge {
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    background: #111; color: #C8A96E; padding: 4px 12px; border-radius: 2px;
+  }
+  .msg-warn {
+    background: #fffbf0; border: 1px solid #e8ddb8;
+    border-left: 3px solid #C8A96E; color: #7a6218;
+    font-size: 0.8rem; padding: 10px 14px; border-radius: 2px; margin-bottom: 18px;
+  }
+
+  /* form card */
+  .form-card {
+    background: #fff; border: 1px solid #E0DACE; border-radius: 2px;
+    margin-bottom: 24px; overflow: hidden;
+  }
+  .form-card-header {
+    background: #111; color: #C8A96E;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.95rem; letter-spacing: 0.18em;
+    padding: 11px 20px; display: flex; align-items: center; gap: 8px;
+  }
+  .form-card-body { padding: 20px 20px 16px; }
+
+  .field-row { display: grid; grid-template-columns: 160px 1fr; gap: 14px; margin-bottom: 16px; }
+  @media(max-width:500px) { .field-row { grid-template-columns: 1fr; } }
+
+  .field-group label {
+    display: block; font-size: 0.68rem; letter-spacing: 0.14em;
+    text-transform: uppercase; font-weight: 600; color: #555;
+    margin-bottom: 5px; font-family: 'DM Sans', sans-serif;
+  }
+  .field-group input {
+    width: 100%; border: 1px solid #D8D2C6; border-radius: 2px;
+    padding: 9px 12px; font-size: 0.86rem;
+    font-family: 'DM Sans', sans-serif; color: #111;
+    background: #FAFAF7; outline: none; transition: border-color 0.2s;
+  }
+  .field-group input:focus { border-color: #C8A96E; background: #fff; }
+  .field-group input[readonly] { background: #F0EDE6; color: #999; cursor: not-allowed; }
+
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-add {
+    background: #111; color: #C8A96E; border: 1px solid #111;
+    border-radius: 2px; padding: 8px 20px; font-size: 0.72rem;
+    font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-add:hover { background: #C8A96E; color: #111; border-color: #C8A96E; }
+  .btn-update {
+    background: #F5F0E8; color: #9A7A44; border: 1px solid #E0DACE;
+    border-radius: 2px; padding: 8px 20px; font-size: 0.72rem;
+    font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-update:hover { background: #C8A96E; color: #111; border-color: #C8A96E; }
+  .btn-del {
+    background: none; color: #AAA; border: 1px solid #E0DACE;
+    border-radius: 2px; padding: 8px 20px; font-size: 0.72rem;
+    font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .btn-del:hover { border-color: #C0392B; color: #C0392B; background: #fdf0ee; }
+  .btn-reset {
+    background: none; color: #AAA; border: 1px solid #E0DACE;
+    border-radius: 2px; padding: 8px 16px; font-size: 0.72rem;
+    font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+    transition: all 0.18s;
+  }
+  .btn-reset:hover { color: #555; border-color: #999; }
+
+  /* table */
+  .data-table-wrap { background: #fff; border: 1px solid #E0DACE; border-radius: 2px; overflow: hidden; }
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table thead tr { background: #111; }
+  .data-table thead th {
+    padding: 11px 16px; font-size: 0.63rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: #C8A96E; font-weight: 600;
+  }
+  .data-table thead th:first-child { padding-left: 24px; }
+  .data-table tbody tr { border-bottom: 1px solid #F5F0E8; transition: background 0.15s; }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table tbody tr:hover { background: #FAFAF7; }
+  .data-table tbody td { padding: 12px 16px; font-size: 0.83rem; color: #333; vertical-align: middle; }
+  .data-table tbody td:first-child { padding-left: 24px; font-weight: 700; color: #111; font-size: 0.78rem; letter-spacing: 0.06em; }
+  .btn-edit-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #9A7A44; font-weight: 600; text-decoration: none;
+    border: 1px solid #E0DACE; border-radius: 2px; padding: 4px 12px;
+    transition: all 0.18s; background: #F5F0E8;
+  }
+  .btn-edit-link:hover { background: #C8A96E; border-color: #C8A96E; color: #111; }
+  .cam-section-label {
+    font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #AAA; font-weight: 600; margin: 20px 0 12px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .cam-section-label::after { content: ''; flex: 1; height: 1px; background: #E0DACE; }
+</style>
+
+<div class="admin-panel">
+  <div class="admin-panel-header">
+    <div class="panel-title">Quản lý danh mục</div>
+  </div>
+
+  <div th:if="${message}" class="msg-warn">
+    <i class="bi bi-exclamation-circle me-2"></i>[[${message}]]
+  </div>
+
+  <!-- FORM -->
+  <div class="form-card">
+    <div class="form-card-header">
+      <i class="bi bi-tag" style="font-size:0.85rem;"></i> Thêm / Cập nhật danh mục
+    </div>
+    <div class="form-card-body">
+      <form th:action="@{/admin/category/index}" method="post" th:object="${item}">
+        <div class="field-row">
+          <div class="field-group">
+            <label>Mã danh mục</label>
+            <input th:field="*{id}" placeholder="VD: IVSP" required th:readonly="${item.name != null}">
+          </div>
+          <div class="field-group">
+            <label>Tên danh mục</label>
+            <input th:field="*{name}" placeholder="VD: Ivankot Sneaker" required>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button th:formaction="@{/admin/category/create}" class="btn-add">
+            <i class="bi bi-plus-lg me-1"></i>Thêm mới
+          </button>
+          <button th:formaction="@{/admin/category/update}" class="btn-update">
+            <i class="bi bi-pencil me-1"></i>Cập nhật
+          </button>
+          <a th:href="@{|/admin/category/delete/*{id}|}" class="btn-del">
+            <i class="bi bi-trash"></i>Xóa
+          </a>
+          <a href="/admin/category/index" class="btn-reset">
+            <i class="bi bi-arrow-clockwise"></i>Làm mới
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- LIST -->
+  <div class="cam-section-label">Danh sách hiện có</div>
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Mã</th>
+          <th>Tên danh mục</th>
+          <th style="text-align:center;">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="c : ${items}">
+          <td th:text="${c.id}">—</td>
+          <td th:text="${c.name}">—</td>
+          <td style="text-align:center;">
+            <a th:href="@{|/admin/category/edit/${c.id}|}" class="btn-edit-link">
+              <i class="bi bi-pencil-square"></i> Sửa
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

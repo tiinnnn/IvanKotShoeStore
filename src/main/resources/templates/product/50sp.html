@@ -1,0 +1,52 @@
+<style>
+  /* ── FEATURED GRID (50sp) ── */
+  .featured-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+  .feat-card {
+    border: 1px solid #E0DACE;
+    border-radius: 2px;
+    background: #fff;
+    overflow: hidden;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .feat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.09); }
+  .feat-card .feat-img {
+    background: #F5F0E8;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+  .feat-card .feat-img img {
+    width: 100%; height: 100%; object-fit: contain;
+    transition: transform 0.45s;
+  }
+  .feat-card:hover .feat-img img { transform: scale(1.06); }
+  .feat-card .feat-body {
+    padding: 10px 12px 12px;
+  }
+  .feat-card .feat-id {
+    font-size: 0.63rem; color: #AAA; letter-spacing: 0.06em; margin-bottom: 3px;
+  }
+  .feat-card .feat-name {
+    font-size: 0.8rem; font-weight: 500; color: #111;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin-bottom: 5px;
+  }
+  .feat-card .feat-price {
+    font-size: 0.82rem; font-weight: 700; color: #C0392B;
+  }
+</style>
+
+<div class="featured-grid">
+  <div th:each="p : ${items}" class="feat-card">
+    <div class="feat-img">
+      <img th:src="@{|/images/${p.image}|}"
+           onerror="this.onerror=null; this.src='/images/default.png';" alt="Product">
+    </div>
+    <div class="feat-body">
+      <div class="feat-id">#[[${p.id}]]</div>
+      <div class="feat-name" th:text="${p.name}">Tên SP</div>
+      <div class="feat-price">
+        [[${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')}]] ₫
+      </div>
+    </div>
+  </div>
+</div>

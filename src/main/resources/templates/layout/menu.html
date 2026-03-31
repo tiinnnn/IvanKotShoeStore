@@ -1,0 +1,67 @@
+<style>
+  .cam-menu {
+    border: 1px solid #E0DACE;
+    border-radius: 2px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .cam-menu .menu-header {
+    background: #111111;
+    color: #C8A96E;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    padding: 12px 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .cam-menu .menu-list { list-style: none; padding: 6px 0; margin: 0; }
+  .cam-menu .menu-list li a {
+    display: flex; align-items: center; gap: 8px;
+    padding: 9px 18px;
+    font-size: 0.82rem;
+    color: #444;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    border-left: 2px solid transparent;
+    transition: all 0.18s;
+    font-weight: 400;
+  }
+  .cam-menu .menu-list li a:hover {
+    background: #F5F0E8;
+    color: #9A7A44;
+    border-left-color: #C8A96E;
+  }
+  .cam-menu .menu-list li a i {
+    color: #C8A96E;
+    font-size: 0.75rem;
+    opacity: 0.8;
+  }
+  .cam-menu .menu-list li:first-child a {
+    font-weight: 600;
+    color: #111;
+    font-size: 0.83rem;
+  }
+  .cam-menu .menu-divider {
+    height: 1px; background: #E0DACE; margin: 4px 18px;
+  }
+</style>
+
+<div th:fragment="menu" class="cam-menu">
+  <div class="menu-header">
+    <i class="bi bi-grid-2x2-fill" style="font-size:0.85rem;"></i>
+    Danh mục
+  </div>
+  <ul class="menu-list">
+    <li>
+      <a href="/home/index">
+        <i class="bi bi-house-door"></i> Tất cả sản phẩm
+      </a>
+    </li>
+    <li><div class="menu-divider"></div></li>
+    <li th:each="c : ${cates}">
+      <a th:href="@{|/product/list-by-category/${c.id}|}">
+        <i class="bi bi-chevron-right"></i> [[${c.name}]]
+      </a>
+    </li>
+  </ul>
+</div>

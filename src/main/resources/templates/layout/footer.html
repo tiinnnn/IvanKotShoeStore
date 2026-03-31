@@ -1,0 +1,38 @@
+<style>
+  .cam-footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .cam-footer-inner .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.22em;
+    color: #C8A96E;
+    margin-bottom: 2px;
+  }
+  .cam-footer-inner .footer-line {
+    width: 36px; height: 1px;
+    background: rgba(200,169,110,0.35);
+    margin: 6px auto;
+  }
+  .cam-footer-inner p {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: #888;
+    text-transform: uppercase;
+  }
+  .cam-footer-inner small {
+    font-size: 0.68rem;
+    color: #555;
+    letter-spacing: 0.05em;
+  }
+</style>
+
+<div th:fragment="footer" class="cam-footer-inner">
+  <div class="footer-brand">IVANKOT</div>
+  <div class="footer-line"></div>
+  <p>&copy; 2026 IVANKOT SHOES &mdash; Local Brand Vietnam</p>
+  <small>FPT Polytechnic</small>
+</div>

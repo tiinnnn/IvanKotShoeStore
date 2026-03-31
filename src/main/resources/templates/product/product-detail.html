@@ -1,0 +1,278 @@
+<style>
+  /* ── DETAIL LAYOUT ── */
+  .detail-wrap {
+    background: #fff;
+    border: 1px solid #E0DACE;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .detail-wrap .detail-header {
+    background: #111;
+    color: #C8A96E;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    padding: 13px 24px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .detail-body { padding: 32px 28px; }
+
+  /* ── IMAGE PANEL ── */
+  .detail-img-wrap {
+    border: 1px solid #E0DACE;
+    border-radius: 2px;
+    overflow: hidden;
+    background: #F5F0E8;
+    aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .detail-img-wrap img {
+    max-height: 420px;
+    width: 100%; height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+  }
+  .detail-img-wrap:hover img { transform: scale(1.04); }
+
+  /* ── INFO PANEL ── */
+  .detail-info .prod-category {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #9A7A44;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .detail-info .prod-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    letter-spacing: 0.06em;
+    color: #111;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .detail-info .prod-price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #C0392B;
+    margin-bottom: 20px;
+    display: flex; align-items: baseline; gap: 6px;
+  }
+  .detail-info .prod-price small {
+    font-size: 0.75rem;
+    color: #888;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+  }
+
+  /* meta info */
+  .detail-meta {
+    background: #FAFAF7;
+    border: 1px solid #E0DACE;
+    border-radius: 2px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    display: flex; flex-direction: column; gap: 7px;
+  }
+  .detail-meta .meta-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.8rem; color: #555;
+  }
+  .detail-meta .meta-row strong { color: #111; font-weight: 600; min-width: 90px; }
+  .detail-meta .cat-badge {
+    background: #111; color: #C8A96E;
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 2px 10px; border-radius: 1px;
+  }
+
+  /* divider */
+  .cam-divider { height: 1px; background: #E0DACE; margin: 22px 0; }
+
+  /* ── SIZE SELECTOR ── */
+  .size-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .size-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .size-grid input[type="radio"] { display: none; }
+  .size-grid label {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 42px;
+    border: 1px solid #D0C9BC;
+    border-radius: 2px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.18s;
+    background: #FAFAF7;
+    user-select: none;
+  }
+  .size-grid label:hover { border-color: #C8A96E; color: #9A7A44; background: #F5F0E8; }
+  .size-grid input[type="radio"]:checked + label {
+    background: #111; color: #C8A96E; border-color: #111;
+    box-shadow: 0 2px 8px rgba(17,17,17,0.2);
+  }
+  .size-error {
+    font-size: 0.76rem; color: #C0392B;
+    display: none; margin-top: 6px;
+    display: none; align-items: center; gap: 5px;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-add-cart {
+    background: #111; color: #C8A96E;
+    border: 1px solid #111;
+    border-radius: 2px;
+    padding: 13px 36px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-add-cart:hover { background: #C8A96E; color: #111; border-color: #C8A96E; }
+  .btn-wish {
+    background: transparent; color: #C0392B;
+    border: 1px solid #E0DACE;
+    border-radius: 2px;
+    padding: 13px 18px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    line-height: 1;
+  }
+  .btn-wish:hover { background: #fdf0ee; border-color: #C0392B; }
+
+  /* ── DESCRIPTION ── */
+  .prod-desc-title {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: #888;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .prod-desc-title::after {
+    content: ''; flex: 1; height: 1px; background: #E0DACE;
+  }
+  .prod-desc-text {
+    font-size: 0.85rem;
+    color: #555;
+    line-height: 1.8;
+    white-space: pre-line;
+    text-align: justify;
+  }
+
+  /* ── SHAKE ── */
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .shake { animation: shake 0.4s; }
+</style>
+
+<div class="detail-wrap">
+  <div class="detail-header">
+    <i class="bi bi-bag-heart" style="font-size:0.9rem;"></i>
+    Chi tiết sản phẩm
+  </div>
+
+  <div class="detail-body">
+    <div class="row g-4" th:object="${item}">
+
+      <!-- IMAGE -->
+      <div class="col-md-5">
+        <div class="detail-img-wrap">
+          <img th:src="@{|/images/*{image}|}" alt="Product Image">
+        </div>
+      </div>
+
+      <!-- INFO -->
+      <div class="col-md-7 detail-info">
+        <div class="prod-category">
+          <i class="bi bi-tag me-1"></i> <span th:text="*{category.name}">Category</span>
+        </div>
+        <div class="prod-name" th:text="*{name}">Tên sản phẩm</div>
+        <div class="prod-price">
+          [[${#numbers.formatDecimal(item.price, 0, 'COMMA', 0, 'POINT')}]] ₫
+          <small>VNĐ</small>
+        </div>
+
+        <!-- META -->
+        <div class="detail-meta">
+          <div class="meta-row">
+            <strong>Ngày đăng:</strong>
+            <span th:text="*{createDate}">—</span>
+          </div>
+          <div class="meta-row">
+            <strong>Danh mục:</strong>
+            <span class="cat-badge" th:text="*{category.name}">—</span>
+          </div>
+        </div>
+
+        <!-- SIZE + FORM -->
+        <form th:action="@{|/cart/add/*{id}|}" method="post" id="orderForm">
+          <div class="size-label">
+            <i class="bi bi-rulers"></i> Chọn size giày
+          </div>
+          <div class="size-grid">
+            <th:block th:each="s : *{sizes}">
+              <input type="radio" class="btn-check" name="size"
+                     th:id="${'size' + s.sizeValue}"
+                     th:value="${s.sizeValue}">
+              <label th:for="${'size' + s.sizeValue}" th:text="${s.sizeValue}"></label>
+            </th:block>
+          </div>
+          <div id="size-error-msg" class="size-error">
+            <i class="bi bi-exclamation-circle"></i> Vui lòng chọn kích cỡ trước khi đặt mua!
+          </div>
+
+          <div class="cam-divider"></div>
+
+          <div class="d-flex gap-2 flex-wrap">
+            <button type="submit" class="btn-add-cart">
+              <i class="bi bi-bag me-2"></i>Đặt mua ngay
+            </button>
+            <button type="button" class="btn-wish">
+              <i class="bi bi-heart"></i>
+            </button>
+          </div>
+        </form>
+
+        <div class="cam-divider"></div>
+
+        <!-- DESCRIPTION -->
+        <div class="prod-desc-title">Mô tả sản phẩm</div>
+        <p class="prod-desc-text"
+           th:text="*{description} ?: 'Hiện tại sản phẩm này chưa có mô tả chi tiết. Vui lòng quay lại sau.'">
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('orderForm').onsubmit = function(e) {
+    const checked = document.querySelector('input[name="size"]:checked');
+    const errMsg  = document.getElementById('size-error-msg');
+    if (!checked) {
+      e.preventDefault();
+      errMsg.style.display = 'flex';
+      this.classList.add('shake');
+      setTimeout(() => this.classList.remove('shake'), 400);
+      return false;
+    }
+    errMsg.style.display = 'none';
+  };
+</script>

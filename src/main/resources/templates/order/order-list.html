@@ -1,0 +1,119 @@
+<style>
+
+  .page-wrap { font-family: 'DM Sans', sans-serif; }
+  .page-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 14px; border-bottom: 1px solid #E0DACE; margin-bottom: 24px;
+  }
+  .page-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 0.1em; color: #111; }
+  .page-count { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; background: #111; color: #C8A96E; padding: 4px 12px; border-radius: 2px; }
+
+  /* empty */
+  .empty-state { text-align: center; padding: 60px 20px; border: 1px solid #E0DACE; border-radius: 2px; background: #fff; }
+  .empty-state .empty-icon { font-size: 3rem; color: #D8D2C6; margin-bottom: 14px; }
+  .empty-state p { font-size: 0.86rem; color: #AAA; margin-bottom: 20px; }
+  .btn-shop {
+    display: inline-block; background: #111; color: #C8A96E;
+    border: 1px solid #111; border-radius: 2px; padding: 10px 26px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; text-decoration: none; transition: all 0.2s;
+  }
+  .btn-shop:hover { background: #C8A96E; color: #111; border-color: #C8A96E; }
+
+  .data-table-wrap { background: #fff; border: 1px solid #E0DACE; border-radius: 2px; overflow: hidden; }
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table thead tr { background: #111; }
+  .data-table thead th {
+    padding: 11px 16px; font-size: 0.62rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: #C8A96E; font-weight: 600; white-space: nowrap;
+  }
+  .data-table thead th:first-child { padding-left: 20px; }
+  .data-table tbody tr { border-bottom: 1px solid #F5F0E8; transition: background 0.15s; }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table tbody tr:hover { background: #FAFAF7; }
+  .data-table tbody td { padding: 14px 16px; font-size: 0.83rem; color: #333; vertical-align: middle; }
+  .data-table tbody td:first-child { padding-left: 20px; }
+
+  .order-id { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: #C8A96E; letter-spacing: 0.06em; }
+  .date-cell { font-size: 0.78rem; color: #888; }
+  .address-cell { font-size: 0.8rem; color: #555; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* status badges */
+  .s-badge { display: inline-block; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; padding: 3px 9px; border-radius: 2px; white-space: nowrap; }
+  .pay-pending  { background: #fffbf0; color: #9A7A44; border: 1px solid #E0DACE; }
+  .pay-done     { background: #f0faf4; color: #27AE60; border: 1px solid #b8dfc8; }
+  .del-processing { background: #F5F0E8; color: #9A7A44; border: 1px solid #E0DACE; }
+  .del-preparing  { background: #fffbf0; color: #E67E22; border: 1px solid #f0d9b0; }
+  .del-shipping   { background: #e8f4fd; color: #2980B9; border: 1px solid #bcd8ef; }
+  .del-done       { background: #111; color: #C8A96E; }
+
+  .btn-detail {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #9A7A44; font-weight: 600; text-decoration: none;
+    border: 1px solid #E0DACE; border-radius: 2px; padding: 5px 12px;
+    transition: all 0.18s; background: #F5F0E8;
+  }
+  .btn-detail:hover { background: #C8A96E; border-color: #C8A96E; color: #111; }
+
+  .table-footer-note {
+    font-size: 0.72rem; color: #AAA; padding: 12px 20px;
+    border-top: 1px solid #F5F0E8; background: #FAFAF7;
+    letter-spacing: 0.04em;
+  }
+</style>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-title">Lịch sử đặt hàng</div>
+    <div class="page-count" th:text="${orders.size() + ' đơn hàng'}"></div>
+  </div>
+
+  <!-- Empty -->
+  <div th:if="${#lists.isEmpty(orders)}" class="empty-state">
+    <div class="empty-icon"><i class="bi bi-bag-x"></i></div>
+    <p>Bạn chưa có đơn hàng nào.</p>
+    <a th:href="@{/home/index}" class="btn-shop">
+      <i class="bi bi-arrow-left me-2"></i>Mua sắm ngay
+    </a>
+  </div>
+
+  <!-- Table -->
+  <div th:unless="${#lists.isEmpty(orders)}" class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Mã ĐH</th>
+          <th>Ngày đặt</th>
+          <th>Địa chỉ</th>
+          <th style="text-align:center;">Thanh toán</th>
+          <th style="text-align:center;">Giao hàng</th>
+          <th style="text-align:center;">Xem</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="order : ${orders}">
+          <td><span class="order-id">#[[${order.id}]]</span></td>
+          <td class="date-cell">[[${#dates.format(order.createDate, 'dd-MM-yyyy HH:mm')}]]</td>
+          <td class="address-cell" th:text="${order.address}">—</td>
+          <td style="text-align:center;">
+            <span th:if="${order.status == 0}" class="s-badge pay-pending">Chờ thanh toán</span>
+            <span th:if="${order.status >= 1}" class="s-badge pay-done">Đã thanh toán</span>
+          </td>
+          <td style="text-align:center;">
+            <span th:if="${order.status == 0}" class="s-badge del-processing">Đang xử lý</span>
+            <span th:if="${order.status == 1}" class="s-badge del-preparing">Chuẩn bị giao</span>
+            <span th:if="${order.status == 2}" class="s-badge del-shipping">Đang giao</span>
+            <span th:if="${order.status == 3}" class="s-badge del-done">Đã giao</span>
+          </td>
+          <td style="text-align:center;">
+            <a th:href="@{|/order/detail/${order.id}|}" class="btn-detail">
+              <i class="bi bi-eye"></i> Chi tiết
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="table-footer-note">* Nhấn "Chi tiết" để xem sản phẩm trong từng đơn hàng</div>
+  </div>
+</div>

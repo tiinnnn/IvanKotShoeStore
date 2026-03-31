@@ -1,0 +1,111 @@
+<style>
+
+  .page-wrap { font-family: 'DM Sans', sans-serif; }
+  .page-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 14px; border-bottom: 1px solid #E0DACE; margin-bottom: 24px;
+  }
+  .page-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 0.1em; color: #111; }
+
+  /* empty */
+  .empty-state {
+    text-align: center; padding: 70px 20px;
+    border: 1px solid #E0DACE; border-radius: 2px; background: #fff;
+  }
+  .empty-state .empty-icon { font-size: 3rem; color: #D8D2C6; margin-bottom: 14px; }
+  .empty-state p { font-size: 0.86rem; color: #AAA; margin-bottom: 20px; }
+  .btn-shop {
+    display: inline-block; background: #111; color: #C8A96E;
+    border: 1px solid #111; border-radius: 2px;
+    padding: 10px 26px; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-shop:hover { background: #C8A96E; color: #111; border-color: #C8A96E; }
+
+  .data-table-wrap { background: #fff; border: 1px solid #E0DACE; border-radius: 2px; overflow: hidden; }
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table thead tr { background: #111; }
+  .data-table thead th {
+    padding: 11px 16px; font-size: 0.62rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: #C8A96E; font-weight: 600;
+  }
+  .data-table thead th:first-child { padding-left: 20px; }
+  .data-table tbody tr { border-bottom: 1px solid #F5F0E8; transition: background 0.15s; }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table tbody tr:hover { background: #FAFAF7; }
+  .data-table tbody td { padding: 13px 16px; font-size: 0.83rem; color: #333; vertical-align: middle; }
+  .data-table tbody td:first-child { padding-left: 20px; }
+
+  .prod-thumb { width: 46px; height: 46px; object-fit: cover; border: 1px solid #E0DACE; border-radius: 2px; }
+  .prod-name { font-weight: 500; color: #111; }
+  .date-cell { font-size: 0.78rem; color: #888; }
+  .price-cell { color: #C0392B; font-weight: 700; text-align: right; }
+  .qty-badge {
+    display: inline-block; background: #F5F0E8; border: 1px solid #E0DACE;
+    color: #9A7A44; font-size: 0.72rem; padding: 2px 10px; border-radius: 2px; font-weight: 700;
+  }
+  .order-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #9A7A44; font-weight: 600; text-decoration: none;
+    border: 1px solid #E0DACE; border-radius: 2px; padding: 4px 10px;
+    transition: all 0.18s; background: #F5F0E8; font-family: 'DM Sans', sans-serif;
+  }
+  .order-link:hover { background: #C8A96E; border-color: #C8A96E; color: #111; }
+</style>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-title">Sản phẩm đã mua</div>
+  </div>
+
+  <!-- Empty state -->
+  <div th:if="${#lists.isEmpty(details)}" class="empty-state">
+    <div class="empty-icon"><i class="bi bi-bag-x"></i></div>
+    <p>Bạn chưa mua bất kỳ sản phẩm nào.</p>
+    <a th:href="@{/home/index}" class="btn-shop">
+      <i class="bi bi-arrow-left me-2"></i>Mua sắm ngay
+    </a>
+  </div>
+
+  <!-- Table -->
+  <div th:unless="${#lists.isEmpty(details)}" class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Hình ảnh</th>
+          <th>Tên sản phẩm</th>
+          <th style="text-align:center;">Ngày mua</th>
+          <th style="text-align:right;">Giá mua</th>
+          <th style="text-align:center;">SL</th>
+          <th style="text-align:center;">Đơn hàng</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="detail : ${details}">
+          <td>
+            <img th:src="@{|/images/${detail.product.image}|}"
+                 class="prod-thumb"
+                 onerror="this.onerror=null; this.src='/images/default.png';">
+          </td>
+          <td class="prod-name" th:text="${detail.product.name}">—</td>
+          <td class="date-cell" style="text-align:center;">
+            [[${#dates.format(detail.order.createDate, 'dd-MM-yyyy')}]]
+          </td>
+          <td class="price-cell">
+            [[${#numbers.formatDecimal(detail.price, 0, 'COMMA', 0, 'POINT')}]] ₫
+          </td>
+          <td style="text-align:center;">
+            <span class="qty-badge" th:text="${detail.quantity}">1</span>
+          </td>
+          <td style="text-align:center;">
+            <a th:href="@{|/order/detail/${detail.order.id}|}" class="order-link">
+              #<span th:text="${detail.order.id}"></span>
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

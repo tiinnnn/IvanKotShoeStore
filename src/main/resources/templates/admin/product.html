@@ -1,0 +1,284 @@
+<style>
+
+  .admin-panel { font-family: 'DM Sans', sans-serif; }
+
+  /* message */
+  .msg-success {
+    background: #f0faf4; border: 1px solid #b8dfc8; border-left: 3px solid #27AE60;
+    color: #1a6b3a; font-size: 0.8rem; padding: 10px 14px; border-radius: 2px;
+    margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+
+  /* form card */
+  .form-card {
+    background: #fff; border: 1px solid #E0DACE; border-radius: 2px;
+    position: sticky; top: 78px; overflow: hidden;
+  }
+  .form-card-header {
+    background: #111; color: #C8A96E;
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.95rem;
+    letter-spacing: 0.18em; padding: 11px 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .form-card-body { padding: 18px 16px 14px; }
+
+  .field-group { margin-bottom: 13px; }
+  .field-group label {
+    display: block; font-size: 0.65rem; letter-spacing: 0.13em;
+    text-transform: uppercase; font-weight: 600; color: #666;
+    margin-bottom: 4px;
+  }
+  .field-group input,
+  .field-group select,
+  .field-group textarea {
+    width: 100%; border: 1px solid #D8D2C6; border-radius: 2px;
+    padding: 8px 10px; font-size: 0.84rem;
+    font-family: 'DM Sans', sans-serif; color: #111;
+    background: #FAFAF7; outline: none; transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .field-group input:focus,
+  .field-group select:focus,
+  .field-group textarea:focus { border-color: #C8A96E; background: #fff; }
+
+  .half-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+  /* size checkboxes */
+  .size-grid-check {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    border: 1px solid #D8D2C6; border-radius: 2px;
+    padding: 8px; background: #FAFAF7;
+  }
+  .size-grid-check input[type="checkbox"] { display: none; }
+  .size-grid-check label {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 32px; border: 1px solid #D8D2C6; border-radius: 2px;
+    font-size: 0.78rem; font-weight: 600; color: #555;
+    cursor: pointer; transition: all 0.15s; background: #fff;
+    text-transform: none; letter-spacing: 0;
+  }
+  .size-grid-check label:hover { border-color: #C8A96E; color: #9A7A44; }
+  .size-grid-check input[type="checkbox"]:checked + label {
+    background: #111; color: #C8A96E; border-color: #111;
+  }
+
+  /* thumbnail preview */
+  .thumb-preview {
+    width: 52px; height: 52px; object-fit: cover;
+    border: 1px solid #E0DACE; border-radius: 2px; margin-top: 6px;
+  }
+
+  /* available toggle */
+  .avail-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .avail-row input[type="checkbox"] { width: 15px; height: 15px; accent-color: #C8A96E; cursor: pointer; }
+  .avail-row label { font-size: 0.78rem; color: #555; cursor: pointer; }
+
+  /* form buttons */
+  .form-btns { display: flex; flex-direction: column; gap: 6px; }
+  .btn-save {
+    background: #111; color: #C8A96E; border: 1px solid #111;
+    border-radius: 2px; padding: 10px; font-size: 0.72rem;
+    font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+    text-align: center;
+  }
+  .btn-save:hover { background: #C8A96E; color: #111; border-color: #C8A96E; }
+  .btn-reset-link {
+    display: block; text-align: center; text-decoration: none;
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #AAA; padding: 8px; border: 1px solid #E0DACE; border-radius: 2px;
+    transition: all 0.18s;
+  }
+  .btn-reset-link:hover { color: #555; border-color: #999; }
+
+  /* ── RIGHT: product list ── */
+  .list-panel-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 12px; border-bottom: 1px solid #E0DACE; margin-bottom: 18px;
+  }
+  .list-panel-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem;
+    letter-spacing: 0.1em; color: #111;
+  }
+  .list-panel-count {
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    background: #111; color: #C8A96E; padding: 3px 10px; border-radius: 2px;
+  }
+
+  /* category accordion */
+  .cat-toggle {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #F5F0E8; border: 1px solid #E0DACE; border-radius: 2px;
+    padding: 9px 14px; margin-bottom: 2px; cursor: pointer;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #9A7A44;
+    transition: background 0.18s; user-select: none;
+  }
+  .cat-toggle:hover { background: #EDE8DF; }
+  .cat-toggle i { transition: transform 0.2s; }
+  .cat-toggle[aria-expanded="false"] i.bi-chevron-up { transform: rotate(180deg); }
+
+  /* mini table */
+  .mini-table { width: 100%; border-collapse: collapse; }
+  .mini-table thead th {
+    background: #FAFAF7; padding: 8px 12px;
+    font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #AAA; font-weight: 600; border-bottom: 1px solid #E0DACE;
+  }
+  .mini-table thead th:first-child { padding-left: 16px; }
+  .mini-table tbody tr { border-bottom: 1px solid #F5F0E8; transition: background 0.12s; }
+  .mini-table tbody tr:last-child { border-bottom: none; }
+  .mini-table tbody tr:hover { background: #FAFAF7; }
+  .mini-table tbody td { padding: 9px 12px; font-size: 0.8rem; color: #444; vertical-align: middle; }
+  .mini-table tbody td:first-child { padding-left: 16px; font-size: 0.72rem; color: #AAA; }
+
+  .mini-thumb { width: 34px; height: 34px; object-fit: cover; border: 1px solid #E0DACE; border-radius: 2px; }
+  .p-name-cell { font-weight: 500; color: #111; font-size: 0.82rem; }
+  .p-desc-cell { font-size: 0.68rem; color: #AAA; max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .size-chip {
+    display: inline-block; background: #F5F0E8; border: 1px solid #E0DACE;
+    color: #9A7A44; font-size: 0.6rem; padding: 1px 6px; border-radius: 1px;
+    margin: 1px; font-weight: 600;
+  }
+  .price-cell { color: #C0392B; font-weight: 700; font-size: 0.78rem; white-space: nowrap; }
+  .btn-icon { display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 2px; text-decoration: none;
+    font-size: 0.82rem; transition: all 0.18s; border: 1px solid #E0DACE;
+    color: #888; background: #fff;
+  }
+  .btn-icon:hover { border-color: #C8A96E; color: #9A7A44; background: #F5F0E8; }
+  .btn-icon.del:hover { border-color: #C0392B; color: #C0392B; background: #fdf0ee; }
+  .cat-block { margin-bottom: 8px; }
+</style>
+
+<div class="row g-3 admin-panel">
+
+  <!-- LEFT: Form -->
+  <div class="col-md-4">
+    <div th:if="${message != null}" class="msg-success">
+      <i class="bi bi-check-circle"></i> [[${message}]]
+    </div>
+
+    <div class="form-card">
+      <div class="form-card-header">
+        <i class="bi bi-pencil-square" style="font-size:0.85rem;"></i>
+        Cập nhật sản phẩm
+      </div>
+      <div class="form-card-body">
+        <form th:action="@{/admin/product/save}" method="post"
+              enctype="multipart/form-data" th:object="${item}">
+          <input type="hidden" th:field="*{id}">
+
+          <div class="field-group">
+            <label>Tên giày</label>
+            <input th:field="*{name}" placeholder="Tên sản phẩm..." required>
+          </div>
+
+          <div class="half-row">
+            <div class="field-group">
+              <label>Giá (VNĐ)</label>
+              <input th:field="*{price}" type="number" step="any" required>
+            </div>
+            <div class="field-group">
+              <label>Thương hiệu</label>
+              <select th:field="*{category.id}">
+                <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Mô tả chi tiết</label>
+            <textarea th:field="*{description}" rows="3" placeholder="Đặc điểm nổi bật..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label>Size hiện có</label>
+            <div class="size-grid-check">
+              <div th:each="s : ${allSizes}">
+                <input type="checkbox" th:value="${s.id}"
+                       th:field="*{sizes}" th:id="${'sz' + s.id}">
+                <label th:for="${'sz' + s.id}" th:text="${s.sizeValue}"></label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label>Ảnh sản phẩm</label>
+            <input type="file" name="photo_file">
+            <input type="hidden" th:field="*{image}">
+            <div th:if="*{image != null}">
+              <img th:src="@{|/images/*{image}|}" class="thumb-preview">
+            </div>
+          </div>
+
+          <div class="avail-row">
+            <input type="checkbox" th:field="*{available}" id="checkAvail">
+            <label for="checkAvail">Đang kinh doanh</label>
+          </div>
+
+          <div class="form-btns">
+            <button type="submit" class="btn-save">Lưu thay đổi</button>
+            <a th:href="@{/admin/product/index}" class="btn-reset-link">
+              <i class="bi bi-arrow-clockwise me-1"></i>Làm mới
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: List -->
+  <div class="col-md-8">
+    <div class="list-panel-header">
+      <div class="list-panel-title">Danh sách sản phẩm</div>
+      <div class="list-panel-count" th:text="${items.size() + ' sản phẩm'}"></div>
+    </div>
+
+    <div th:each="cate, state : ${categories}" class="cat-block">
+      <div class="cat-toggle" data-bs-toggle="collapse"
+           th:attr="data-bs-target='#collapse-' + ${cate.id}, aria-expanded=${state.first} ? 'true' : 'false'">
+        <span><i class="bi bi-tag-fill me-2"></i>[[${cate.name}]]</span>
+        <i class="bi bi-chevron-up"></i>
+      </div>
+      <div th:id="'collapse-' + ${cate.id}" class="collapse"
+           th:classappend="${state.first} ? 'show'">
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Ảnh</th><th>Tên sản phẩm</th>
+              <th>Size</th><th>Giá</th><th style="text-align:center;">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:each="p : ${items}" th:if="${p.category.id == cate.id}">
+              <td th:text="${p.id}">—</td>
+              <td><img th:src="@{|/images/${p.image}|}" class="mini-thumb" alt=""></td>
+              <td>
+                <div class="p-name-cell" th:text="${p.name}">—</div>
+                <div class="p-desc-cell" th:text="${p.description}">—</div>
+              </td>
+              <td>
+                <span th:each="s : ${p.sizes}" class="size-chip" th:text="${s.sizeValue}"></span>
+              </td>
+              <td class="price-cell">
+                [[${#numbers.formatDecimal(p.price, 0, 'COMMA', 0, 'POINT')}]] ₫
+              </td>
+              <td style="text-align:center;">
+                <div style="display:flex; gap:4px; justify-content:center;">
+                  <a th:href="@{|/admin/product/edit/${p.id}|}" class="btn-icon">
+                    <i class="bi bi-pencil-square"></i>
+                  </a>
+                  <a th:href="@{|/admin/product/delete/${p.id}|}" class="btn-icon del"
+                     onclick="return confirm('Xóa sản phẩm này?')">
+                    <i class="bi bi-trash"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

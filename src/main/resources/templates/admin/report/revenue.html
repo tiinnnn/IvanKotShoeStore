@@ -1,0 +1,99 @@
+<style>
+
+  .admin-panel { font-family: 'DM Sans', sans-serif; }
+  .admin-panel-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 14px; border-bottom: 1px solid #E0DACE; margin-bottom: 24px;
+  }
+  .admin-panel-header .panel-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem; letter-spacing: 0.12em; color: #111;
+  }
+  .admin-panel-header .panel-badge {
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    background: #111; color: #C8A96E; padding: 4px 12px; border-radius: 2px;
+  }
+
+  .data-table-wrap {
+    background: #fff; border: 1px solid #E0DACE; border-radius: 2px; overflow: hidden;
+  }
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table thead tr { background: #111; }
+  .data-table thead th {
+    padding: 12px 18px;
+    font-size: 0.63rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #C8A96E; font-weight: 600; white-space: nowrap;
+  }
+  .data-table thead th:first-child { padding-left: 24px; }
+  .data-table tbody tr {
+    border-bottom: 1px solid #F5F0E8; transition: background 0.15s;
+  }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table tbody tr:hover { background: #FAFAF7; }
+  .data-table tbody td {
+    padding: 14px 18px; font-size: 0.84rem; color: #333; vertical-align: middle;
+  }
+  .data-table tbody td:first-child { padding-left: 24px; font-weight: 600; color: #111; }
+
+  /* rank column */
+  .rank-cell {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; letter-spacing: 0.08em; color: #D8D2C6;
+    text-align: center; width: 48px;
+  }
+
+  .val-sum { font-weight: 700; color: #C0392B; }
+  .val-max { font-weight: 600; color: #27AE60; }
+  .val-min { font-weight: 600; color: #C8A96E; }
+  .val-avg { font-weight: 600; color: #2980B9; }
+  .val-count {
+    display: inline-block;
+    background: #F5F0E8; border: 1px solid #E0DACE;
+    font-size: 0.75rem; font-weight: 600; color: #9A7A44;
+    padding: 2px 10px; border-radius: 2px;
+  }
+</style>
+
+<div class="admin-panel">
+  <div class="admin-panel-header">
+    <div class="panel-title">Doanh thu theo danh mục</div>
+    <div class="panel-badge"><i class="bi bi-bar-chart-fill me-1"></i>Thống kê</div>
+  </div>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:44px;text-align:center;">#</th>
+          <th>Danh mục sản phẩm</th>
+          <th style="text-align:right;">Tổng doanh thu</th>
+          <th style="text-align:center;">SL bán</th>
+          <th style="text-align:right;">Giá cao nhất</th>
+          <th style="text-align:right;">Giá thấp nhất</th>
+          <th style="text-align:right;">Giá trung bình</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="item, stat : ${items}">
+          <td class="rank-cell">[[${stat.count}]]</td>
+          <td th:text="${item.group}">—</td>
+          <td style="text-align:right;" class="val-sum">
+            [[${#numbers.formatDecimal(item.sum, 0, 'COMMA', 0, 'POINT')}]] ₫
+          </td>
+          <td style="text-align:center;">
+            <span class="val-count" th:text="${item.count}">0</span>
+          </td>
+          <td style="text-align:right;" class="val-max">
+            [[${#numbers.formatDecimal(item.max, 0, 'COMMA', 0, 'POINT')}]] ₫
+          </td>
+          <td style="text-align:right;" class="val-min">
+            [[${#numbers.formatDecimal(item.min, 0, 'COMMA', 0, 'POINT')}]] ₫
+          </td>
+          <td style="text-align:right;" class="val-avg">
+            [[${#numbers.formatDecimal(item.avg, 0, 'COMMA', 0, 'POINT')}]] ₫
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

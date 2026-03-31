@@ -1,0 +1,196 @@
+<style>
+
+  .checkout-wrap { font-family: 'DM Sans', sans-serif; }
+  .checkout-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2rem;
+    letter-spacing: 0.12em; color: #111;
+    padding-bottom: 14px; border-bottom: 1px solid #E0DACE; margin-bottom: 28px;
+  }
+
+  /* info card */
+  .info-card, .items-card {
+    background: #fff; border: 1px solid #E0DACE; border-radius: 2px;
+    overflow: hidden; height: 100%;
+  }
+  .card-head {
+    background: #111; color: #C8A96E;
+    font-family: 'Bebas Neue', sans-serif; font-size: 0.95rem;
+    letter-spacing: 0.18em; padding: 12px 20px;
+  }
+  .card-body-pad { padding: 22px 20px; }
+
+  .field-group { margin-bottom: 16px; }
+  .field-group label {
+    display: block; font-size: 0.68rem; letter-spacing: 0.13em;
+    text-transform: uppercase; font-weight: 600; color: #666; margin-bottom: 5px;
+  }
+  .field-group input, .field-group textarea {
+    width: 100%; border: 1px solid #D8D2C6; border-radius: 2px;
+    padding: 10px 12px; font-size: 0.86rem;
+    font-family: 'DM Sans', sans-serif; color: #111;
+    background: #FAFAF7; outline: none; transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .field-group input:focus, .field-group textarea:focus { border-color: #C8A96E; background: #fff; }
+  .field-group input[readonly] { background: #F0EDE6; color: #888; cursor: not-allowed; }
+
+  /* payment method */
+  .payment-section {
+    border: 1px solid #E0DACE; border-radius: 2px;
+    padding: 14px 16px; background: #FAFAF7; margin-top: 4px;
+  }
+  .payment-label {
+    font-size: 0.68rem; letter-spacing: 0.13em; text-transform: uppercase;
+    font-weight: 600; color: #666; margin-bottom: 12px; display: block;
+  }
+  .pay-options { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pay-option input[type="radio"] { display: none; }
+  .pay-option label {
+    display: inline-flex; align-items: center; gap: 7px;
+    border: 1px solid #D8D2C6; border-radius: 2px;
+    padding: 8px 16px; font-size: 0.8rem; font-weight: 500;
+    cursor: pointer; transition: all 0.18s; color: #555;
+    background: #fff;
+  }
+  .pay-option label:hover { border-color: #C8A96E; color: #9A7A44; }
+  .pay-option input[type="radio"]:checked + label {
+    background: #111; color: #C8A96E; border-color: #111;
+  }
+
+  /* items table */
+  .items-table { width: 100%; border-collapse: collapse; }
+  .items-table thead tr { background: #111; }
+  .items-table thead th {
+    padding: 10px 14px; font-size: 0.61rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #C8A96E; font-weight: 600;
+  }
+  .items-table thead th:first-child { padding-left: 18px; }
+  .items-table tbody tr { border-bottom: 1px solid #F5F0E8; }
+  .items-table tbody tr:last-child { border-bottom: none; }
+  .items-table tbody td { padding: 12px 14px; font-size: 0.82rem; color: #333; }
+  .items-table tbody td:first-child { padding-left: 18px; font-weight: 500; color: #111; }
+  .items-table tfoot td {
+    padding: 14px 14px; border-top: 2px solid #E0DACE; background: #FAFAF7;
+  }
+  .items-table tfoot td:first-child { padding-left: 18px; }
+  .total-label-foot { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: #888; text-align: right; font-weight: 600; }
+  .total-val-foot { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.05em; color: #C0392B; text-align: right; }
+  .qty-badge {
+    display: inline-block; background: #F5F0E8; border: 1px solid #E0DACE;
+    color: #9A7A44; font-size: 0.68rem; padding: 2px 8px; border-radius: 2px; font-weight: 600;
+  }
+  .price-col { color: #666; text-align: right; }
+  .subtotal-col { color: #C0392B; font-weight: 700; text-align: right; }
+
+  /* card footer */
+  .items-card-footer {
+    background: #fff; border-top: 1px solid #E0DACE;
+    padding: 16px 18px; display: flex; gap: 10px; justify-content: flex-end;
+  }
+  .btn-back-cart {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid #E0DACE; border-radius: 2px;
+    padding: 10px 18px; font-size: 0.72rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none; color: #888; transition: all 0.18s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-back-cart:hover { border-color: #999; color: #555; }
+  .btn-confirm-order {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #111; color: #C8A96E; border: 1px solid #111;
+    border-radius: 2px; padding: 10px 28px; font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .btn-confirm-order:hover { background: #C8A96E; color: #111; border-color: #C8A96E; }
+</style>
+
+<div class="checkout-wrap">
+  <div class="checkout-title">Xác nhận đơn hàng</div>
+
+  <form th:action="@{/order/confirm}" method="post">
+    <div class="row g-3">
+
+      <!-- LEFT: Recipient info -->
+      <div class="col-md-5">
+        <div class="info-card">
+          <div class="card-head">Thông tin người nhận</div>
+          <div class="card-body-pad">
+            <div class="field-group">
+              <label>Người mua</label>
+              <input type="text" th:value="${user.fullname}" readonly>
+            </div>
+            <div class="field-group">
+              <label>Ngày đặt</label>
+              <input type="text" th:value="${#dates.format(#dates.createNow(), 'dd/MM/yyyy')}" readonly>
+            </div>
+            <div class="field-group">
+              <label>Địa chỉ giao hàng</label>
+              <textarea name="address" rows="3" placeholder="Nhập địa chỉ nhận hàng cụ thể..." required></textarea>
+            </div>
+            <div class="payment-section">
+              <span class="payment-label"><i class="bi bi-wallet2 me-1"></i>Phương thức thanh toán</span>
+              <div class="pay-options">
+                <div class="pay-option">
+                  <input type="radio" name="paymentMethod" id="cod" value="COD" checked>
+                  <label for="cod"><i class="bi bi-cash-stack"></i>Tiền mặt (COD)</label>
+                </div>
+                <div class="pay-option">
+                  <input type="radio" name="paymentMethod" id="vnpay" value="VNPAY">
+                  <label for="vnpay"><i class="bi bi-credit-card"></i>Online (VNPay)</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Items -->
+      <div class="col-md-7">
+        <div class="items-card">
+          <div class="card-head">Sản phẩm đã chọn</div>
+          <table class="items-table">
+            <thead>
+              <tr>
+                <th>Sản phẩm</th>
+                <th style="text-align:center;">SL</th>
+                <th style="text-align:right;">Đơn giá</th>
+                <th style="text-align:right;">Tổng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr th:each="item : ${cart.items}">
+                <td th:text="${item.name}">—</td>
+                <td style="text-align:center;"><span class="qty-badge" th:text="${item.qty}">1</span></td>
+                <td class="price-col">
+                  [[${#numbers.formatDecimal(item.price, 0, 'COMMA', 0, 'POINT')}]] ₫
+                </td>
+                <td class="subtotal-col">
+                  [[${#numbers.formatDecimal(item.price * item.qty, 0, 'COMMA', 0, 'POINT')}]] ₫
+                </td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3" class="total-label-foot">Tổng thanh toán</td>
+                <td class="total-val-foot">
+                  [[${#numbers.formatDecimal(cart.amount, 0, 'COMMA', 0, 'POINT')}]] ₫
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+          <div class="items-card-footer">
+            <a th:href="@{/cart/view}" class="btn-back-cart">
+              <i class="bi bi-arrow-left"></i> Giỏ hàng
+            </a>
+            <button type="submit" class="btn-confirm-order">
+              <i class="bi bi-check2-circle"></i> Xác nhận đặt hàng
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </form>
+</div>

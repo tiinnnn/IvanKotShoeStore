@@ -1,0 +1,146 @@
+<style>
+
+  .admin-panel { font-family: 'DM Sans', sans-serif; }
+  .order-title-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 14px; border-bottom: 1px solid #E0DACE; margin-bottom: 24px;
+  }
+  .order-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem;
+    letter-spacing: 0.1em; color: #111;
+  }
+  .order-id-badge {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem;
+    letter-spacing: 0.08em; color: #C8A96E;
+  }
+
+  /* meta grid */
+  .meta-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    margin-bottom: 28px;
+  }
+  @media(max-width:600px) { .meta-grid { grid-template-columns: 1fr; } }
+  .meta-card {
+    background: #fff; border: 1px solid #E0DACE; border-radius: 2px;
+    padding: 16px 18px;
+  }
+  .meta-card .meta-label {
+    font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #AAA; font-weight: 600; margin-bottom: 4px;
+  }
+  .meta-card .meta-value { font-size: 0.88rem; font-weight: 500; color: #111; }
+  .meta-card .meta-value.muted { color: #666; font-weight: 400; }
+
+  .pm-badge {
+    display: inline-block; background: #F5F0E8; border: 1px solid #E0DACE;
+    color: #9A7A44; font-size: 0.72rem; letter-spacing: 0.08em;
+    padding: 3px 10px; border-radius: 2px; font-weight: 600;
+  }
+
+  /* table */
+  .data-table-wrap { background: #fff; border: 1px solid #E0DACE; border-radius: 2px; overflow: hidden; }
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table thead tr { background: #111; }
+  .data-table thead th {
+    padding: 11px 16px; font-size: 0.62rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: #C8A96E; font-weight: 600;
+  }
+  .data-table thead th:first-child { padding-left: 20px; }
+  .data-table tbody tr { border-bottom: 1px solid #F5F0E8; }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table tbody td { padding: 13px 16px; font-size: 0.83rem; color: #333; vertical-align: middle; }
+  .data-table tbody td:first-child { padding-left: 20px; }
+  .data-table tfoot td {
+    padding: 14px 16px; font-size: 0.85rem; font-weight: 700;
+    border-top: 2px solid #E0DACE; background: #FAFAF7;
+  }
+  .prod-cell { display: flex; align-items: center; gap: 12px; }
+  .prod-cell img { width: 38px; height: 38px; object-fit: cover; border: 1px solid #E0DACE; border-radius: 2px; }
+  .prod-cell span { font-weight: 500; color: #111; }
+  .subtotal { color: #C0392B; font-weight: 700; }
+  .total-label { text-align: right; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: #888; }
+  .total-val { text-align: right; font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.06em; color: #C0392B; }
+  .stt-cell { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: #D8D2C6; text-align: center; }
+
+  .btn-back {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #111; color: #C8A96E; border: 1px solid #111;
+    border-radius: 2px; padding: 10px 22px; font-size: 0.72rem;
+    font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none; transition: all 0.2s; margin-top: 20px;
+  }
+  .btn-back:hover { background: #C8A96E; color: #111; border-color: #C8A96E; }
+</style>
+
+<div class="admin-panel">
+  <div class="order-title-row">
+    <div class="order-title">Chi tiết đơn hàng</div>
+    <div class="order-id-badge">#[[${order.id}]]</div>
+  </div>
+
+  <!-- Meta -->
+  <div class="meta-grid">
+    <div class="meta-card">
+      <div class="meta-label">Khách hàng</div>
+      <div class="meta-value">[[${order.account.fullname}]]</div>
+      <div class="meta-value muted">@[[${order.account.username}]]</div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-label">Ngày đặt hàng</div>
+      <div class="meta-value">[[${#dates.format(order.createDate, 'dd-MM-yyyy HH:mm')}]]</div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-label">Địa chỉ giao hàng</div>
+      <div class="meta-value muted">[[${order.address}]]</div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-label">Phương thức thanh toán</div>
+      <div class="meta-value"><span class="pm-badge">[[${order.paymentMethod}]]</span></div>
+    </div>
+  </div>
+
+  <!-- Items table -->
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:44px; text-align:center;">#</th>
+          <th>Sản phẩm</th>
+          <th style="text-align:right;">Đơn giá</th>
+          <th style="text-align:center;">Số lượng</th>
+          <th style="text-align:right;">Thành tiền</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="detail, state : ${order.orderDetails}">
+          <td class="stt-cell">[[${state.index + 1}]]</td>
+          <td>
+            <div class="prod-cell">
+              <img th:src="@{|/images/${detail.product.image}|}" alt="Product">
+              <span th:text="${detail.product.name}">—</span>
+            </div>
+          </td>
+          <td style="text-align:right; color:#666;">
+            [[${#numbers.formatDecimal(detail.price, 0, 'COMMA', 0, 'POINT')}]] ₫
+          </td>
+          <td style="text-align:center;" th:text="${detail.quantity}">0</td>
+          <td style="text-align:right;" class="subtotal">
+            [[${#numbers.formatDecimal(detail.price * detail.quantity, 0, 'COMMA', 0, 'POINT')}]] ₫
+          </td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4" class="total-label">Tổng thanh toán</td>
+          <td class="total-val">
+            [[${#numbers.formatDecimal(#aggregates.sum(order.orderDetails.![price * quantity]), 0, 'COMMA', 0, 'POINT')}]] ₫
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <a th:href="@{/admin/order/index}" class="btn-back">
+    <i class="bi bi-arrow-left"></i> Quay lại danh sách
+  </a>
+</div>

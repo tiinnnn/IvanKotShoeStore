@@ -1,0 +1,147 @@
+<style>
+
+  .admin-panel { font-family: 'DM Sans', sans-serif; }
+  .admin-panel-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 14px; border-bottom: 1px solid #E0DACE; margin-bottom: 24px;
+  }
+  .panel-title { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 0.12em; color: #111; }
+  .panel-badge { font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; background: #111; color: #C8A96E; padding: 4px 12px; border-radius: 2px; }
+
+  .msg-success {
+    background: #f0faf4; border: 1px solid #b8dfc8; border-left: 3px solid #27AE60;
+    color: #1a6b3a; font-size: 0.8rem; padding: 10px 14px; border-radius: 2px; margin-bottom: 18px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .msg-success button { background: none; border: none; color: #1a6b3a; cursor: pointer; font-size: 1rem; }
+
+  .data-table-wrap { background: #fff; border: 1px solid #E0DACE; border-radius: 2px; overflow: hidden; }
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table thead tr { background: #111; }
+  .data-table thead th {
+    padding: 11px 14px; font-size: 0.62rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: #C8A96E; font-weight: 600; white-space: nowrap;
+  }
+  .data-table thead th:first-child { padding-left: 20px; }
+  .data-table tbody tr { border-bottom: 1px solid #F5F0E8; transition: background 0.15s; }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table tbody tr:hover { background: #FAFAF7; }
+  .data-table tbody td { padding: 13px 14px; font-size: 0.82rem; color: #333; vertical-align: middle; }
+  .data-table tbody td:first-child { padding-left: 20px; }
+
+  .order-id { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; letter-spacing: 0.06em; color: #C8A96E; }
+  .customer-name { font-weight: 600; color: #111; font-size: 0.84rem; }
+  .address-text { font-size: 0.74rem; color: #AAA; margin-top: 2px; }
+
+  /* status badges */
+  .s-badge {
+    display: inline-block; font-size: 0.62rem; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 700; padding: 3px 10px;
+    border-radius: 2px; white-space: nowrap;
+  }
+  .s-0 { background: #F5F0E8; color: #9A7A44; border: 1px solid #E0DACE; }
+  .s-1 { background: #e8f4fd; color: #2980B9; border: 1px solid #bcd8ef; }
+  .s-2 { background: #f0faf4; color: #27AE60; border: 1px solid #b8dfc8; }
+  .s-3 { background: #111; color: #C8A96E; }
+  .s-4 { background: #fdf0ee; color: #C0392B; border: 1px solid #e8c4be; }
+
+  /* quick update form */
+  .status-form { display: flex; gap: 6px; align-items: center; }
+  .status-select {
+    border: 1px solid #D8D2C6; border-radius: 2px;
+    padding: 5px 26px 5px 8px; font-size: 0.75rem;
+    font-family: 'DM Sans', sans-serif; color: #333;
+    background: #FAFAF7; outline: none; cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%23C8A96E'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 8px center;
+    transition: border-color 0.2s;
+  }
+  .status-select:focus { border-color: #C8A96E; }
+  .btn-confirm {
+    background: #111; color: #C8A96E; border: none; border-radius: 2px;
+    padding: 5px 10px; font-size: 0.8rem; cursor: pointer; transition: all 0.18s;
+  }
+  .btn-confirm:hover { background: #C8A96E; color: #111; }
+
+  /* action icons */
+  .btn-icon { display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 2px; text-decoration: none;
+    font-size: 0.88rem; transition: all 0.18s; border: 1px solid #E0DACE; color: #888; background: #fff;
+  }
+  .btn-icon:hover { border-color: #C8A96E; color: #9A7A44; background: #F5F0E8; }
+  .btn-icon.del:hover { border-color: #C0392B; color: #C0392B; background: #fdf0ee; }
+</style>
+
+<div class="admin-panel">
+  <div class="admin-panel-header">
+    <div class="panel-title">Quản lý đơn hàng</div>
+    <div class="panel-badge" th:text="${orders.size() + ' đơn hàng'}"></div>
+  </div>
+
+  <div th:if="${message}" class="msg-success">
+    <span><i class="bi bi-check-circle me-2"></i>[[${message}]]</span>
+    <button onclick="this.parentElement.style.display='none'">×</button>
+  </div>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Khách hàng</th>
+          <th style="text-align:center;">Ngày đặt</th>
+          <th style="text-align:center;">Trạng thái</th>
+          <th style="text-align:center;">Cập nhật</th>
+          <th style="text-align:center;">Thao tác</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="o : ${orders}">
+          <td><span class="order-id">#[[${o.id}]]</span></td>
+          <td>
+            <div class="customer-name">[[${o.account.username}]]</div>
+            <div class="address-text"><i class="bi bi-geo-alt me-1"></i>[[${o.address}]]</div>
+          </td>
+          <td style="text-align:center; font-size:0.78rem; color:#888;">
+            [[${#dates.format(o.createDate, 'dd-MM-yyyy')}]]
+          </td>
+          <td style="text-align:center;">
+            <span th:switch="${o.status}">
+              <span th:case="0" class="s-badge s-0">Chờ xử lý</span>
+              <span th:case="1" class="s-badge s-1">Xác nhận</span>
+              <span th:case="2" class="s-badge s-2">Đang giao</span>
+              <span th:case="3" class="s-badge s-3">Hoàn tất</span>
+              <span th:case="4" class="s-badge s-4">Đã hủy</span>
+              <span th:case="*" class="s-badge s-0">Mới</span>
+            </span>
+          </td>
+          <td style="text-align:center;">
+            <form th:action="@{/admin/order/update-status}" method="post" class="status-form" style="justify-content:center;">
+              <input type="hidden" name="id" th:value="${o.id}">
+              <select name="status" class="status-select">
+                <option value="0" th:selected="${o.status == 0}">Mới</option>
+                <option value="1" th:selected="${o.status == 1}">Xác nhận</option>
+                <option value="2" th:selected="${o.status == 2}">Đang giao</option>
+                <option value="3" th:selected="${o.status == 3}">Hoàn tất</option>
+                <option value="4" th:selected="${o.status == 4}">Hủy đơn</option>
+              </select>
+              <button type="submit" class="btn-confirm"><i class="bi bi-check2"></i></button>
+            </form>
+          </td>
+          <td style="text-align:center;">
+            <div style="display:flex; gap:6px; justify-content:center;">
+              <a th:href="@{|/admin/order/detail/${o.id}|}" class="btn-icon" title="Chi tiết">
+                <i class="bi bi-eye"></i>
+              </a>
+              <a th:href="@{|/admin/order/delete/${o.id}|}" class="btn-icon del"
+                 onclick="return confirm('Xóa đơn hàng này và toàn bộ chi tiết liên quan?')">
+                <i class="bi bi-trash"></i>
+              </a>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

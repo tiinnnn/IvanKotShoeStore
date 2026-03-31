@@ -1,0 +1,90 @@
+<style>
+
+  .admin-panel { font-family: 'DM Sans', sans-serif; }
+  .admin-panel-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 14px; border-bottom: 1px solid #E0DACE; margin-bottom: 24px;
+  }
+  .admin-panel-header .panel-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem; letter-spacing: 0.12em; color: #111;
+  }
+  .admin-panel-header .panel-badge {
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    background: #111; color: #C8A96E; padding: 4px 12px; border-radius: 2px;
+  }
+
+  .vip-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .vip-row {
+    background: #fff; border: 1px solid #E0DACE; border-radius: 2px;
+    display: flex; align-items: center; gap: 18px;
+    padding: 14px 20px; transition: box-shadow 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .vip-row:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.07); transform: translateX(3px); }
+
+  /* top 3 gold accent */
+  .vip-row.rank-1 { border-left: 3px solid #C8A96E; }
+  .vip-row.rank-2 { border-left: 3px solid #AAA; }
+  .vip-row.rank-3 { border-left: 3px solid #B87B4E; }
+
+  .vip-rank {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; letter-spacing: 0.06em;
+    color: #D8D2C6; min-width: 28px; text-align: center; flex-shrink: 0;
+  }
+  .vip-row.rank-1 .vip-rank { color: #C8A96E; }
+  .vip-row.rank-2 .vip-rank { color: #999; }
+  .vip-row.rank-3 .vip-rank { color: #B87B4E; }
+
+  .vip-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: #F5F0E8; border: 1px solid #E0DACE;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; color: #C8A96E; flex-shrink: 0;
+  }
+
+  .vip-info { flex: 1; min-width: 0; }
+  .vip-name { font-weight: 600; color: #111; font-size: 0.88rem; }
+  .vip-orders {
+    font-size: 0.72rem; color: #AAA; margin-top: 1px;
+  }
+
+  .vip-spend {
+    font-weight: 700; color: #C0392B;
+    font-size: 0.9rem; white-space: nowrap; text-align: right;
+  }
+  .vip-spend small {
+    display: block; font-size: 0.65rem; color: #AAA;
+    font-weight: 400; text-align: right; margin-top: 1px;
+  }
+</style>
+
+<div class="admin-panel">
+  <div class="admin-panel-header">
+    <div class="panel-title">Top 10 khách hàng VIP</div>
+    <div class="panel-badge"><i class="bi bi-trophy me-1"></i>Bảng xếp hạng</div>
+  </div>
+
+  <div class="vip-list">
+    <div th:each="item, stat : ${items}"
+         class="vip-row"
+         th:classappend="${stat.count == 1} ? 'rank-1' : (${stat.count == 2} ? 'rank-2' : (${stat.count == 3} ? 'rank-3' : ''))">
+
+      <div class="vip-rank">[[${stat.count}]]</div>
+
+      <div class="vip-avatar"><i class="bi bi-person"></i></div>
+
+      <div class="vip-info">
+        <div class="vip-name" th:text="${item.group}">Khách hàng</div>
+        <div class="vip-orders">[[${item.count}]] đơn hàng</div>
+      </div>
+
+      <div class="vip-spend">
+        [[${#numbers.formatDecimal(item.sum, 0, 'COMMA', 0, 'POINT')}]] ₫
+        <small>Tổng chi tiêu</small>
+      </div>
+    </div>
+  </div>
+</div>

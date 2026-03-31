@@ -1,0 +1,122 @@
+<style>
+
+  .admin-panel { font-family: 'DM Sans', sans-serif; }
+  .admin-panel-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding-bottom: 14px; border-bottom: 1px solid #E0DACE; margin-bottom: 24px;
+  }
+  .admin-panel-header .panel-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem; letter-spacing: 0.12em; color: #111;
+  }
+  .admin-panel-header .panel-badge {
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    background: #111; color: #C8A96E; padding: 4px 12px; border-radius: 2px;
+  }
+  .msg-success {
+    background: #f0faf4; border: 1px solid #b8dfc8;
+    border-left: 3px solid #27AE60; color: #1a6b3a;
+    font-size: 0.8rem; padding: 10px 14px; border-radius: 2px; margin-bottom: 18px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .data-table-wrap {
+    background: #fff; border: 1px solid #E0DACE; border-radius: 2px; overflow: hidden;
+  }
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table thead tr { background: #111; }
+  .data-table thead th {
+    padding: 11px 16px;
+    font-size: 0.63rem; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #C8A96E; font-weight: 600; white-space: nowrap;
+  }
+  .data-table thead th:first-child { padding-left: 24px; }
+  .data-table tbody tr { border-bottom: 1px solid #F5F0E8; transition: background 0.15s; }
+  .data-table tbody tr:last-child { border-bottom: none; }
+  .data-table tbody tr:hover { background: #FAFAF7; }
+  .data-table tbody td {
+    padding: 13px 16px; font-size: 0.83rem; color: #333; vertical-align: middle;
+  }
+  .data-table tbody td:first-child { padding-left: 24px; font-weight: 600; color: #111; }
+
+  .role-admin {
+    display: inline-block; background: #111; color: #C8A96E;
+    font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 2px; font-weight: 600;
+  }
+  .role-user {
+    display: inline-block; background: #F5F0E8; color: #9A7A44;
+    border: 1px solid #E0DACE;
+    font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 2px; font-weight: 600;
+  }
+  .btn-role {
+    background: none; border: 1px solid #E0DACE; border-radius: 2px;
+    font-size: 0.7rem; padding: 4px 12px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    letter-spacing: 0.06em; transition: all 0.18s; color: #555;
+  }
+  .btn-role:hover { border-color: #C8A96E; color: #9A7A44; background: #F5F0E8; }
+  .btn-role.revoke:hover { border-color: #C0392B; color: #C0392B; background: #fdf0ee; }
+  .btn-icon-del {
+    background: none; border: none; color: #D8D2C6;
+    font-size: 1rem; cursor: pointer; padding: 4px 6px;
+    transition: color 0.18s; line-height: 1; text-decoration: none;
+  }
+  .btn-icon-del:hover { color: #C0392B; }
+  .email-cell { font-size: 0.77rem; color: #888; }
+</style>
+
+<div class="admin-panel">
+  <div class="admin-panel-header">
+    <div class="panel-title">Quản lý tài khoản</div>
+    <div class="panel-badge" th:text="${items.size() + ' thành viên'}"></div>
+  </div>
+
+  <div th:if="${message}" class="msg-success">
+    <i class="bi bi-check-circle me-2"></i>[[${message}]]
+  </div>
+
+  <div class="data-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Họ và tên</th>
+          <th>Email</th>
+          <th style="text-align:center;">Vai trò</th>
+          <th style="text-align:center;">Cấp quyền</th>
+          <th style="text-align:center;">Xóa</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="acc : ${items}">
+          <td th:text="${acc.username}">—</td>
+          <td th:text="${acc.fullname}">—</td>
+          <td class="email-cell" th:text="${acc.email}">—</td>
+          <td style="text-align:center;">
+            <span th:if="${acc.admin}" class="role-admin">Admin</span>
+            <span th:unless="${acc.admin}" class="role-user">User</span>
+          </td>
+          <td style="text-align:center;">
+            <form th:action="@{/admin/account/update-role}" method="post">
+              <input type="hidden" name="username" th:value="${acc.username}">
+              <input type="hidden" name="admin" th:value="${!acc.admin}">
+              <button th:if="${acc.admin}" class="btn-role revoke">
+                <i class="bi bi-person-dash me-1"></i>Hủy Admin
+              </button>
+              <button th:unless="${acc.admin}" class="btn-role">
+                <i class="bi bi-person-check me-1"></i>Cấp Admin
+              </button>
+            </form>
+          </td>
+          <td style="text-align:center;">
+            <a th:href="@{|/admin/account/delete/${acc.username}|}" class="btn-icon-del"
+               onclick="return confirm('Xóa tài khoản này? Hành động không thể hoàn tác.')">
+              <i class="bi bi-x-lg"></i>
+            </a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
